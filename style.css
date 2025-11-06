@@ -1,0 +1,307 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --bg-color: #F8F8F8;
+    --font-color: #333;
+    --subtle-font-color: #999;
+    --active-color: #3B82F6; /* A soft blue for active elements */
+    --correct-color: #16A34A; /* Green */
+    --incorrect-color: #DC2626; /* Red */
+    --border-color: #E5E7EB;
+    --container-bg: #FFFFFF;
+}
+
+/* Add a 'dark' class to the body later for dark mode */
+body.dark {
+    --bg-color: #1C1C1E;
+    --font-color: #EAEAEA;
+    --subtle-font-color: #777;
+    --active-color: #3B82F6;
+    --correct-color: #22C55E;
+    --incorrect-color: #EF4444;
+    --border-color: #3A3A3C;
+    --container-bg: #2C2C2E;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--font-color);
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.typing-app {
+    width: 90%;
+    max-width: 700px;
+    padding: 2rem;
+    background-color: var(--container-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    border: 1px solid var(--border-color);
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* --- Settings --- */
+.settings {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.modes {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--bg-color);
+    padding: 0.25rem;
+    border-radius: 6px;
+}
+
+.modes-group span {
+    font-size: 0.9rem;
+    color: var(--subtle-font-color);
+    margin-left: 0.5rem;
+}
+
+.mode-btn {
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.7rem;
+    border: none;
+    background-color: transparent;
+    color: var(--subtle-font-color);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.mode-btn:hover {
+    color: var(--font-color);
+}
+
+.mode-btn.active {
+    background-color: var(--container-bg);
+    color: var(--active-color);
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* --- Stats --- */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-box {
+    text-align: center;
+}
+
+.stat-box .label {
+    font-size: 0.9rem;
+    color: var(--subtle-font-color);
+    margin-bottom: 0.25rem;
+}
+
+.stat-box #wpm, .stat-box #accuracy, .stat-box #timer {
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--active-color);
+}
+
+/* --- Text Display --- */
+.text-display {
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+    line-height: 2.2;
+    margin-bottom: 1.5rem;
+    height: 140px; /* Fixed height to prevent layout shift */
+    overflow: auto; /* Hides words that flow past the container */
+    background-color: var(--bg-color);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.word {
+    margin: 0 4px; /* Space between words */
+    display: inline-block; /* Prevents awkward line breaks */
+    padding: 2px 0;
+}
+
+/* Classes to be added by JavaScript */
+.word.active {
+    /* Highlights the word you are currently typing */
+    padding-bottom: 0;
+    border-bottom: 2px solid var(--active-color);
+}
+
+.word.correct {
+    color: var(--correct-color);
+}
+
+.word.incorrect {
+    color: var(--incorrect-color);
+    text-decoration: underline; /* Shows incorrect words */
+}
+
+/* --- Text Input --- */
+.text-input {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-family: inherit;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--container-bg);
+    color: var(--font-color);
+    outline: none; /* No ugly blue ring on focus */
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.text-input:focus {
+    border-color: var(--active-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.text-input.input-error {
+    background-color: rgba(220, 38, 38, 0.05);
+    border-color: rgba(220, 38, 38, 0.5);
+}
+
+/* --- Reset Button --- */
+.reset-btn {
+    display: block;
+    margin: 1.5rem auto 0;
+    background: transparent;
+    border: none;
+    color: var(--subtle-font-color);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 6px;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.reset-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+.reset-btn:hover {
+    color: var(--font-color);
+    background-color: var(--bg-color);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 600px) {
+    .typing-app {
+        width: 100%;
+        height: 100vh;
+        border: none;
+        border-radius: 0;
+        padding: 1rem;
+    }
+    .stats {
+        gap: 1rem;
+    }
+    .stat-box #wpm, .stat-box #accuracy, .stat-box #timer {
+        font-size: 1.5rem;
+    }
+    .text-display {
+        font-size: 1.1rem;
+        line-height: 2;
+        height: 120px;
+    }
+}
+
+/* --- Theme Toggle --- */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    margin-left: auto; /* Pushes it to the right side */
+    -webkit-tap-highlight-color: transparent; /* Removes blue tap highlight on mobile */
+}
+
+.theme-toggle-check {
+    display: none; /* Hide the actual checkbox */
+}
+
+.toggle-track {
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+    background-color: var(--border-color);
+    border-radius: 12px; /* Makes it pill-shaped */
+    position: relative;
+    transition: background-color 0.2s;
+}
+
+.toggle-thumb {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background-color: var(--container-bg);
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* When the checkbox is checked (dark mode) */
+.theme-toggle-check:checked + .toggle-track {
+    background-color: var(--active-color);
+}
+
+.theme-toggle-check:checked + .toggle-track .toggle-thumb {
+    /* Move the thumb 20px to the right */
+    transform: translateX(20px); 
+}
+
+/* --- Language Select --- */
+#language-select {
+    /* Reset default styles */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    
+    /* Inherit our button styles */
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.7rem;
+    border: none;
+    background-color: transparent;
+    color: var(--subtle-font-color);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    
+    /* Add a subtle arrow */
+    background-image: 'data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2212%22%20height%3D%228%22%20viewBox%3D%220%200%2012%208%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M1%201.5l5%205l5-5%22%20stroke%3D%22%23999%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E';
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 12px;
+    padding-right: 2rem; /* Make space for the arrow */
+}
+
+#language-select:hover {
+    color: var(--font-color);
+}
+
+#language-select:focus {
+    outline: none;
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TypeFlow</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="typing-app">
+        
+        <header class="settings">
+            
+            <div class="modes-group">
+                <span>time:</span>
+                <button class="mode-btn time-btn active" data-time="30">30</button>
+                <button class="mode-btn time-btn" data-time="60">60</button>
+                <button class="mode-btn time-btn" data-time="120">120</button>
+            </div>
+
+            <div class="modes-group">
+                <span>words:</span>
+                <button class="mode-btn word-btn" data-words="50">50</button>
+                <button class="mode-btn word-btn" data-words="100">100</button>
+                <button class="mode-btn word-btn" data-words="200">200</button>
+            </div>
+
+            <div class="modes-group">
+                <span>language:</span>
+                <select id="language-select" class="mode-btn">
+                    <option value="english">English</option>
+                    <option value="indonesian">Indonesia</option>
+                </select>
+            </div>
+            
+            <label class="theme-toggle" id="theme-toggle" for="theme-check">
+                <input type="checkbox" id="theme-check" class="theme-toggle-check">
+                <span class="toggle-track">
+                    <span class="toggle-thumb"></span>
+                </span>
+            </label>
+            
+        </header>
+        
+        <div id="stats" class="stats">
+            <div class="stat-box">
+                <div class="label">WPM</div>
+                <div id="wpm">--</div>
+            </div>
+            <div class="stat-box">
+                <div class="label">Accuracy</div>
+                <div id="accuracy">--</div>
+            </div>
+            <div class="stat-box">
+                <div class="label">Time</div>
+                <div id="timer">60</div>
+            </div>
+        </div>
+
+        <div id="text-display" class="text-display">
+            </div>
+
+        <input type="text" id="text-input" class="text-input" autofocus autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+
+        <button id="reset-btn" class="reset-btn">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor">
+                <path d="M20 11A8.1 8.1 0 0 0 4.5 9.5M4 5v4.5h4.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M4 13a8.1 8.1 0 0 0 15.5 1.5M20 19v-4.5h-4.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+        </button>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
